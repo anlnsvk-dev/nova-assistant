@@ -1,0 +1,14 @@
+{
+  "name": "nova-assistant-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix nova-assistant/client",
+    "dev:server": "npm run dev --prefix nova-assistant/server",
+    "dev:all": "concurrently \"npm run dev --prefix nova-assistant/client\" \"npm run dev --prefix nova-assistant/server\"",
+    "install:all": "npm install --prefix nova-assistant/client && npm install --prefix nova-assistant/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

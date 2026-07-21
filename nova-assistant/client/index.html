@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA — AI & Voice Search Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand-group">
+          <span class="brand">NOVA</span>
+          <span class="badge">AI & Search</span>
+        </div>
+        <div class="status-container">
+          <div class="orb-mini">
+            <canvas id="orb-canvas" width="60" height="60"></canvas>
+          </div>
+          <span class="status" id="status-label">idle</span>
+        </div>
+      </header>
+
+      <main class="stage" id="stage">
+        <div class="stage-scroll" id="log">
+          <div class="welcome-card">
+            <div class="glow-orb-preview"></div>
+            <h1>How can I help you today?</h1>
+            <p>Ask anything by voice or type below to receive AI responses & live Google search results.</p>
+          </div>
+        </div>
+      </main>
+
+      <footer class="bottom-bar">
+        <form id="chat-form" class="chat-form">
+          <button type="button" id="mic-btn" class="mic-btn" aria-label="Voice Command" title="Tap to talk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+          </button>
+          <input type="text" id="chat-input" placeholder="Type your search query or tap mic to speak..." autocomplete="off" />
+          <button type="submit" id="send-btn" class="send-btn" title="Send Query">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>Send</span>
+          </button>
+        </form>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
