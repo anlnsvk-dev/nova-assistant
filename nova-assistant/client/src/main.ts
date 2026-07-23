@@ -148,7 +148,7 @@ async function startListening() {
   if (!result.ok) {
     if (result.reason === "denied") {
       logLine("system", "Microphone access denied. Please allow mic permission in your browser address bar.");
-    } else if (result.reason === "network") {
+    } else if ((result as any).reason === "network") {
       logLine("system", "Speech service network error. You can type your query in the search bar below!");
     } else if (result.reason !== "no-speech" && result.reason !== "aborted") {
       logLine("system", `Listening note — ${result.reason}. You can also type your query below.`);
