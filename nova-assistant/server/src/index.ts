@@ -1,5 +1,5 @@
 import "dotenv/config";
-import express, { type Request, type Response } from "express";
+import express, { type Request, type Response, type NextFunction } from "express";
 import cors from "cors";
 import Anthropic from "@anthropic-ai/sdk";
 
@@ -27,6 +27,16 @@ interface SearchResultItem {
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+// Handle JSON body parser errors gracefully
+app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
+  if (err) {
+    console.error("[nova] JSON parse error:", err.message);
+    res.status(400).json({ error: "Invalid JSON request payload." });
+    return;
+  }
+  next();
+});
 
 app.get("/api/health", (_req: Request, res: Response) => {
   res.json({ ok: true });
